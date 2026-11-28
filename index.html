@@ -1,7 +1,7 @@
 <!DOCTYPE html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="build-version" content="2026.11.28-1">
+<html lang="ru"><head><meta charset="utf-8"><meta name="build-version" content="2026.11.28-2">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; media-src 'self' data: blob:; object-src 'none'; base-uri 'none'">
-<script src="gfg-core.js"></script>
+<script src="gfg-core.js?v=20261128-2"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="color-scheme" content="dark light"><meta name="theme-color" content="#1b1535">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/icon-180.png"><meta name="apple-mobile-web-app-title" content="Sigh &amp; Smash"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
@@ -307,7 +307,7 @@ function drawToast(){if(!toast||st!=="play")return;const a=Math.max(0,Math.min(1
  const tw=Math.min(mw,g.measureText(toast.s).width+28),cx=(x0+x1)/2,hh=fs+14;g.save();g.globalAlpha=a;g.shadowBlur=0;g.fillStyle="rgba(20,10,50,.82)";g.beginPath();rr(cx-tw/2,y-hh/2,tw,hh,hh/2);g.fill();g.strokeStyle="rgba(255,255,255,.25)";g.lineWidth=1;g.stroke();g.fillStyle=toast.c||"#fff";g.textAlign="center";g.textBaseline="middle";g.fillText(toast.s,cx,y+1);g.textBaseline="alphabetic";g.restore()}
 function burst(x,y,c,n){if(LOWFX())n=Math.ceil(n*.3);else n=Math.min(n,36);for(let i=0;i<n;i++){const a=Math.random()*6.28,v=(80+Math.random()*220)*u;parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-80*u,l:.8,c,r:(2+Math.random()*4)*u})}}
 function confetti(x,y){for(let i=0,n=LOWFX()?16:40;i<n;i++)conf.push({x,y,vx:(Math.random()-.5)*520*u,vy:-(100+Math.random()*380)*u,r:2+Math.random()*5*u,c:"hsl("+Math.floor(Math.random()*360)+",90%,65%)",l:2})}
-function reset(){lt={c:0,s:0,f:0,st:0,mE:1,e0:0,done:0};bnQ=[];TQ.length=0;toast=null;supRT=slRT=0;lowWarn=0;lastBN="";dodgeT=dodgeCd=slowT=0;perk={};haz=[];cb=[];bm=0;paused=false;pzEl.style.display="none";zPrev=null;zWipe=0;zh=5;zw=[];springs=[];slideT=0;slideQ=false;rerolls=1;cardOpen=false;sMax=1;EVc=null;document.getElementById("cards").style.display="none";probs=[];parts=[];texts=[];bullets=[];rings=[];grens=[];booms=[];hw=null;nshT=0;pk=[];pits=[];queue=[];amb=[];energy=maxE();combo=0;spawn=1.5;xp=0;cd=0;strike=0;jy=0;jv=0;sCd=0;djU=false;kx=0;kv=0;iF=0;stunT=0;sup=0;supBlock=0;run=0;
+function reset(){GFG.endCause=null;lt={c:0,s:0,f:0,st:0,mE:1,e0:0,done:0};bnQ=[];TQ.length=0;toast=null;supRT=slRT=0;lowWarn=0;lastBN="";dodgeT=dodgeCd=slowT=0;perk={};haz=[];cb=[];bm=0;paused=false;pzEl.style.display="none";zPrev=null;zWipe=0;zh=5;zw=[];springs=[];slideT=0;slideQ=false;rerolls=1;cardOpen=false;sMax=1;EVc=null;document.getElementById("cards").style.display="none";probs=[];parts=[];texts=[];bullets=[];rings=[];grens=[];booms=[];hw=null;nshT=0;pk=[];pits=[];queue=[];amb=[];energy=maxE();combo=0;spawn=1.5;xp=0;cd=0;strike=0;jy=0;jv=0;sCd=0;djU=false;kx=0;kv=0;iF=0;stunT=0;sup=0;supBlock=0;run=0;
  shieldOn=ownR("shield")>0;dayT=0;day=1;pt=6;mood=0;lastPh=0;fx.magnet=fx.x2=fx.inv=0;bossPending=false;bossL=0;slowCh=slowOn=0;swave=null;lvlMode=0;lvlT=0;arena=false;newRec=false;recShown=false;hurtT=0;conf=[];beat=0;bn.t=0;
  if(tut<9){tut=0;tutKills=0;tutOk=false;tutWait=.8;tutT=0}}
 
@@ -325,8 +325,8 @@ function defeat(p,quiet,big){if(p.bar)return;p.dead=true;if(p.boss){spawn=Math.m
  save();chk()}
 function startClear(){locDone();lvlMode=1;lvlT=6.2;lvlB=0;lvlC=0;lvlP=rnd(th.praise);probs.forEach(p=>{if(p.bar){p.dead=true;return}if(!p.dead&&!p.boss)defeat(p,1)});pits.length=0;queue.length=0;bullets.length=0;joyT=3;flash=.8;shake=.3;SFX.level();confetti(W/2,H*.35);setTimeout(()=>confetti(W*.3,H*.4),350);setTimeout(()=>confetti(W*.7,H*.4),700);buzz(40)}
 function levelUp(){zPrev=zoneNow();level++;lt={c:0,s:0,f:0,st:0,mE:1,e0:0,done:0};zWipe=.001;xp=0;setLvl();energy=Math.min(maxE(),energy+30);coins+=1;shieldOn=ownR("shield")>0||PK("shield")>0;flash=1;shake=.4;buzz(40);if(isDev()){if(chOf(level)!==chOf(level-1)){thIdx=devTh(level);th=THEMES[thIdx];th.en=th.enD;probs=probs.filter(p=>p.boss);showChap(chOf(level)-1)}if(chOf(level)===5){fx.magnet=Math.max(fx.magnet,25);fx.x2=Math.max(fx.x2,25)}}save();chk()}
-function dieCheck(){if(PK("rev")&&!perk.revU){perk.revU=1;energy=maxE()*.5;iF=2;flash=.8;banner("💖 Второе дыхание! Ты снова в строю",2.5);SFX.level();return}if(ownR("kit")>0){inv.kit--;energy=60;save();say("Аптечка поддержки! +60",W/2,H*.3,"#9ff5c0",26)}
- else{st="over";overT=0;SFX.over();if(run>(meta.bestBy[bk()]||0))meta.bestBy[bk()]=run;if(run>meta.best){meta.best=run;newRec=true}setLvl();save();chk();showEnd()}}
+function dieCheck(cause="energy"){if(st!=="play")return;if(PK("rev")&&!perk.revU){perk.revU=1;energy=maxE()*.5;iF=2;flash=.8;banner("💖 Второе дыхание! Ты снова в строю",2.5);SFX.level();return}if(ownR("kit")>0){inv.kit--;energy=60;save();say("Аптечка поддержки! +60",W/2,H*.3,"#9ff5c0",26)}
+ else{GFG.endCause=cause;st="over";overT=0;SFX.over();if(run>(meta.bestBy[bk()]||0))meta.bestBy[bk()]=run;if(run>meta.best){meta.best=run;newRec=true}setLvl();save();chk();showEnd()}}
 
 function knock(h){kv=-480*u;kx=Math.min(kx,0);jv=Math.max(jv,h||380*u);stunT=.6;iF=1.1}
 function hitHero(p){if(fx.inv>0){defeat(p,0,1);return}
@@ -337,7 +337,7 @@ function hitHero(p){if(fx.inv>0){defeat(p,0,1);return}
  for(let i2=0;i2<14;i2++)parts.push({x:p.x,y:GY-p.h/2-(p.fh||0),vx:(Math.random()*2-.3)*260*u,vy:-Math.random()*300*u,l:.7,c:rnd(["#8a5bd0","#4a2a6e","#b89cff"]),r:(3+Math.random()*4)*u});
  if(tut>=9)say("−"+Math.round(dmg)+" энергии",hx()+30*u,GY-jy-100*u*sc(),"#ff9a9a",24);
  say(rnd(th.soft),W/2,H*.5,"#cfe8ff",18);
- if(energy<=0)dieCheck()}
+ if(energy<=0)dieCheck(p.bar?"barrier":"enemy")}
 
 /* ===== управление ===== */
 function act(){ac();
@@ -458,7 +458,7 @@ function dayStep(dt){
  if(fx.inv<=0)energy-=(.4+2.6*dayT)*(mood>0?.2:1)*dt;
  pt-=dt;if(pt<=0){pt=8-4*dayT+Math.random()*3;const r=Math.random(),hg=Math.random()<.4?80*u:0;
   if(r>(isDev()&&chOf(level)===5?.45:.88))coinArc(W+80,isDev()&&chOf(level)===5?8:5,0);else pk.push({x:W+40,hg,ty:r<.32?(avOn()&&meta.av.food&&r<.22?"star":"food"):r<.52?"fun":r<.64?"magnet":r<.76?"x2":"inv",ph:Math.random()*6})}
- pkStep(dt);if(energy<=0)dieCheck()}
+ pkStep(dt);if(energy<=0)dieCheck("energy")}
 
 /* ===== живые боссы ===== */
 const BOSS_HIT=.17;
@@ -480,7 +480,7 @@ function fireAtk(p,stg){const a=p.atk,x0=p.x-p.w*.42,sp=(330+lv()*10)*u*(1+stg*.
  for(let i=0;i<n;i++){const fl=i%2===1&&stg>=1,lo=true,dy=Math.random()<.5?-(H*.32):(lo?50*u:-(H*.2));haz.push({t:a,x:x0+i*150*u,s:x0+i*150*u,v:-sp,lo:lo?1:0,dy,r:(a==="stink"?30:a==="shout"?26:17)*u,hh:lo?30*u:0})}tone(LO[a]?240:520,.15,"triangle",.08,LO[a]?160:760)}
 function bossHit(z){if(fx.inv>0||iF>0)return;if(shieldOn){shieldOn=false;iF=.8;SFX.shield();say("Щит выдержал!",hx()+50*u,GY-120*u*sc(),"#cfe8ff",18);return}
  const d=tut>=9?maxE()*BOSS_HIT*arm():0;energy-=d;knock(300*u);hurtT=.6;combo=0;shake=.35;freeze=.05;SFX.hurt();buzz(60);
- say("−"+Math.round(d)+" энергии",hx()+30*u,GY-jy-100*u*sc(),"#ff9a9a",22);say(z.gold?"Отбей золотой шар броском!":z.lo?"Прыгай над атакой!":"Пригнись: свайп вниз!",W/2,H*.5,"#cfe8ff",18);if(energy<=0)dieCheck()}
+ say("−"+Math.round(d)+" энергии",hx()+30*u,GY-jy-100*u*sc(),"#ff9a9a",22);say(z.gold?"Отбей золотой шар броском!":z.lo?"Прыгай над атакой!":"Пригнись: свайп вниз!",W/2,H*.5,"#cfe8ff",18);if(energy<=0)dieCheck("boss")}
 function updHaz(dt){const X=hx();for(const z of haz){z.x+=z.v*dt;z.a=(z.a||0)+dt*9;
   const zt=z.lo?GY-z.hh:GY-72*u*sc()-z.r,zb=z.lo?GY:GY-72*u*sc()+z.r,top=GY-jy-(slideT>0?40:88)*u*sc(),bot=GY-jy-(slideT>0?0:2*u);
   if(!z.hit&&Math.abs(z.x-X)<z.r+10*u*sc()&&bot>zt&&top<zb){z.hit=1;bossHit(z)}
@@ -573,7 +573,7 @@ if(slowOn>0){slowOn-=dt;dt*=.5;if(slowOn<=0)banner("⏳ Время снова и
    if(p.fly){if(Math.abs(p.x-px())<p.w/2+10*u*sc()&&jy>p.fh-60*u*sc()){hitHero(p);continue}if(p.x<px()-60*u){p.dead=true;if(tut===3)tutOk=true}continue}
    if(p.jumped&&p.x<px()-70*u){p.dead=true;continue}
    if(!p.jumped&&p.x<px()+20*u*sc()){if(slideT>0&&PK("slide")&&!p.wall){defeat(p,0,1);continue}if(jy>p.h*.8+4*u){if(jv<-60*u&&!p.wall&&tut>=9){defeat(p,0,1);jv=560*u;djU=false;SFX.jump();lt.st++;say("ТОПТ!",px(),GY-130*u*sc()-jy,"#9ff5c0",24);if(!meta.tips.stomp){meta.tips.stomp=1;banner("Прыгни на проблему сверху — раздавишь её и отскочишь!",4,1)}continue}p.jumped=true;coins++;save();SFX.coin();say("Прыжок!",px(),GY-130*u*sc()-jy,"#fff2a8",20);if(tut===2)tutOk=true;continue}hitHero(p)}}
-  if(st==="play")for(const q of pits){q.x-=speed()*dt;if(!q.done&&Math.abs(q.x-px())<q.w/2-8*u&&jy<6*u){q.done=true;if(fx.inv<=0&&iF<=0){hurtT=.6;buzz(60);knock(560*u);const dm=tut>=9?maxE()*hitF()*arm():0;energy-=dm;combo=0;shake=.35;SFX.hurt();say("Яма! −"+Math.round(dm)+" энергии",hx()+40*u,GY-120*u*sc(),"#ff9a9a",20);if(energy<=0)dieCheck()}}}
+  if(st==="play")for(const q of pits){q.x-=speed()*dt;if(!q.done&&Math.abs(q.x-px())<q.w/2-8*u&&jy<6*u){q.done=true;if(fx.inv<=0&&iF<=0){hurtT=.6;buzz(60);knock(560*u);const dm=tut>=9?maxE()*hitF()*arm():0;energy-=dm;combo=0;shake=.35;SFX.hurt();say("Яма! −"+Math.round(dm)+" энергии",hx()+40*u,GY-120*u*sc(),"#ff9a9a",20);if(energy<=0)dieCheck("pit")}}}
   pits=pits.filter(q=>q.x>-q.w);updSprings(dt);probs=probs.filter(p=>!p.dead);
  }else{dist+=speed()*dt*.25}
  for(const a of amb){a.y+=a.vy*dt;a.l-=dt;a.x+=Math.sin(t+a.s)*10*u*dt}amb=amb.filter(a=>a.l>0);
@@ -1418,10 +1418,10 @@ function showMenu(){st="menu";endEl.style.display="none";
  menuEl.querySelector(".mc")?.appendChild(policyDetails);
  menuEl.style.display="flex"}
 let endAt=0;function showEnd(){endAt=performance.now();menuEl.style.display="none";
- endEl.innerHTML='<div class="mc"><h2>Ты не проиграл(а) — ты тренировался!</h2><p style="font-size:17px">'+th.ic+' '+th.n+' · Побед: <b>'+run+'</b> · Рекорд: '+(meta.bestBy[bk()]||0)+' · Уровень: '+level+'</p>'+(isDev()?'<p style="color:#9ff5c0">🌱 Глава '+(chOf(level)+1)+' из 6: '+CH[chOf(level)].n+(chOf(level)<5?' · до следующей главы '+(chOf(level)*4+5-level)+' ур.':'')+'</p>':'')
+ endEl.innerHTML='<div class="mc"><h2>'+GFG.p("runEnded")+'</h2><p class="gfg-end-reason" role="status" data-end-cause="'+(GFG.endCause||"energy")+'">'+GFG.p("end_"+(GFG.endCause||"energy"))+'</p><p>Ты не проиграл(а) — ты тренировался!</p><p style="font-size:17px">'+th.ic+' '+th.n+' · Побед: <b>'+run+'</b> · Рекорд: '+(meta.bestBy[bk()]||0)+' · Уровень: '+level+'</p>'+(isDev()?'<p style="color:#9ff5c0">🌱 Глава '+(chOf(level)+1)+' из 6: '+CH[chOf(level)].n+(chOf(level)<5?' · до следующей главы '+(chOf(level)*4+5-level)+' ур.':'')+'</p>':'')
  +(newRec?'<p style="font-size:20px;color:#ffe27a">🏆 Новый рекорд!</p>':((meta.bestBy[bk()]||0)-run>0&&(meta.bestBy[bk()]||0)-run<=10?'<p style="color:#ffd9a0">Почти! До рекорда не хватило '+((meta.bestBy[bk()]||0)-run)+' побед</p>':''))+(need()-xp<=4?'<p style="color:#9ff5c0">До следующего уровня: '+(need()-xp)+' побед</p>':'')+'<p>'+th.over+'</p><p>Ты уже сильнее, чем в начале. Я в тебя верю!</p>'
  +'<button class="big" data-a="again" style="font-size:26px;padding:18px 44px">▶ Ещё раз</button><div class="row" style="opacity:.75;transform:scale(.85);margin-top:14px"><button data-a="menu">🏠 Меню</button><button data-a="shop">🛒</button><button data-a="prof">🏅</button></div></div>';
- endEl.style.display="flex"}
+ endEl.style.display="flex";endEl.scrollTop=0}
 const chEl=document.createElement("div");chEl.id="ch";chEl.className="ov";document.body.appendChild(chEl);
 function showChap(prev){const c=CH[chOf(level)],pb=prev!==undefined&&prev>=0&&DBOSS[CH[prev].id]?DBOSS[CH[prev].id][1][0]:"";paused=true;
  chEl.innerHTML='<div class="mc"><div style="font-size:64px;line-height:1.1">'+c.ic+'</div><h2>Глава '+(chOf(level)+1)+': '+c.n+'</h2>'+(pb?'<p style="color:#2a8f4a;font-weight:bold">⛓️ Оковы сняты: '+pb+'</p>':'')+'<p style="font-size:17px">'+c.s+'</p><p style="font-size:13px;opacity:.8">Уровень '+level+(chOf(level)<5?' · до конца главы ещё '+(chOf(level)*6+6-level+1)+' ур.':' · без конца')+'</p><button class="big play" data-a="chgo">▶ Дальше</button></div>';chEl.style.display="flex";pzEl.style.display="none"}
@@ -2485,5 +2485,5 @@ const R2 = (() => {
 })();
 
 </script>
-<script src="gfg-copy.js"></script><script src="gfg-settings.js"></script><script src="gfg-progression.js"></script><script src="gfg-encounters-copy.js"></script><script src="gfg-encounters.js"></script><script src="native-ios.js"></script><link rel="stylesheet" href="gfg.css"><link rel="stylesheet" href="gfg-encounters.css">
+<script src="gfg-copy.js?v=20261128-2"></script><script src="gfg-settings.js"></script><script src="gfg-progression.js"></script><script src="gfg-encounters-copy.js"></script><script src="gfg-encounters.js?v=20261128-2"></script><script src="native-ios.js"></script><link rel="stylesheet" href="gfg.css?v=20261128-2"><link rel="stylesheet" href="gfg-encounters.css">
 <script>showMenu();startIap();requestAnimationFrame(loop);try{trStatic()}catch(e){}</script></body></html>

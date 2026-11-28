@@ -1,7 +1,7 @@
 /* Sigh & Smash platform settings and storage. Loaded before the game, without starting audio. */
 window.GFG = (() => {
   'use strict';
-  const state = {name:'Sigh & Smash', version:'1.0.6', build:'2026.11.28-1', pendingError:'', blockedSave:false, audioUnlocked:false, inactive:false};
+  const state = {name:'Sigh & Smash', version:'1.0.6', build:'2026.11.28-2', pendingError:'', blockedSave:false, audioUnlocked:false, inactive:false};
   const defaults = {sound:true, music:true, vibration:true, effects:'system'};
   state.read = key => { try { return localStorage.getItem(key); } catch (_) { state.warn('storage'); return null; } };
   state.write = (key, value) => {

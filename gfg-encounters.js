@@ -114,7 +114,7 @@
     const e=current;if(!e)return;e.faults++;GFG.lastHit='obstacle';
     if(shieldOn){shieldOn=false;SFX.shield();return;}
     if(fx.inv>0||iF>0)return;
-    energy=Math.max(0,energy-maxE()*.12*arm());iF=.8;hurtT=.4;SFX.hurt();buzz(25);if(energy<=0)dieCheck();
+    energy=Math.max(0,energy-maxE()*.12*arm());iF=.8;hurtT=.4;SFX.hurt();buzz(25);if(energy<=0)dieCheck(e.kind==='chase'?'chase':'barrier');
   }
   function resolve(o,how){
     if(o.done)return;o.done=true;o.how=how;
