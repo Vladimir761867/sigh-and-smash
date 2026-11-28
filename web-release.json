@@ -1,0 +1,32 @@
+{
+  "product": "Sigh & Smash",
+  "version": "1.0.6",
+  "webBuild": "2026.11.28-1",
+  "sourceCommit": "26042e5ca4ad92ef35dc1359ee95857cd83558e0",
+  "sourceDirectory": "capacitor/pobeditel/www",
+  "site": "https://vladimir761867.github.io/sigh-and-smash/",
+  "generatedAt": "2026-11-28T12:01:23.489304+03:00",
+  "files": {
+    "index.html": "190a822334113215b5de638cc611bcf0db6d9b79e607bcc36b11d76475cae1db",
+    "gfg-core.js": "cba0e8ae5974d840c2daf0fd991c3485e678d789d9e8a81979a55bddc3612f0d",
+    "gfg-copy.js": "c3c512527228a8609ead0590fb2e0134511bf43d46dc3a8f1286268becdc6b37",
+    "gfg-settings.js": "18a5bcd63b9e4b46fcbc23222c716fd1325842a1d7c433279c9b109864006803",
+    "gfg-progression.js": "13db0d3f524d47860d1fe0a65c5fdd089c560723d550637cd93331443f4d2c7b",
+    "gfg-encounters.js": "112482e69085e7286385827b34f6c104f5d5f02d168d7b3558fc9d927af75484",
+    "gfg-encounters-copy.js": "5e5507ad1ef0bfbe3d752db67a66722c6645d27be30bb9daf169c3e737f52cbb",
+    "gfg-encounters.css": "d0c03f3647137261e07f1c5d003c6bd676a9512d41607db3414ca0b4e71651fc",
+    "gfg.css": "52cbb1e2b0f8ed50ff00a253c531505b1a30cf49b684ba430a4e992a29b9678c",
+    "native-ios.js": "0d13390959a1333e895fd8395811863431953de999ea2a2ea0bbf74cbab190ef",
+    "privacy.html": "2f556770cf22c65101763986c935d1abc7f4816aacfe8f0e097a0ca89a382dbf",
+    "manifest.json": "af2c585e85f8e77848fdafb85afadd8265bfb38e46b7efaa29cec21aaf0bd187",
+    "manifest.webmanifest": "af2c585e85f8e77848fdafb85afadd8265bfb38e46b7efaa29cec21aaf0bd187",
+    "icons/icon-120.png": "42cd2a9db43ea5cc242ebf6cd66bb520f428b02d38d8cadb160ab2ed0474a8c7",
+    "icons/icon-152.png": "1edbfb11e5583255f3bc2de106a78cfcf262543318eeb0c955530ea2376dd15e",
+    "icons/icon-167.png": "4bfecb77da5c2579e0dc36da52d908788852f530f5885d5b5d7010b7c83fc4e4",
+    "icons/icon-180.png": "bdad836d023c4ee96e5dcecfdbfb264b3ac445257076e2abcfa07784cbe213f9",
+    "icons/icon-192.png": "21624b64ccefd32145d4c8f4135a73019501cd55f167ea96a7b2efcd7ecf252d",
+    "icons/icon-512.png": "13b0e0e5a57aeb79e64578f8da39327c6bea8e4835b2516da68b30291f63fee9",
+    "icons/icon-1024.png": "32671ff0b1906e93c634ba4917100959371551aacb5c9359c0d8b64bc3a78a3f"
+  },
+  "nativeVerification": "NOT_RUN; this is a browser publication"
+}
